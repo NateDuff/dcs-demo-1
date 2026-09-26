@@ -5,19 +5,22 @@ const { t } = useTextContent({
   pageSlug: 'home',
   defaults: {
     // Hero Section
-    'hero.name': 'CloudSync',
-    'hero.text': 'Cloud Sync Made Simple',
-    'hero.tagline': 'The modern cloud synchronization platform for teams. Real-time collaboration, version control, and seamless integrations.',
+    'hero.title': 'Cloud Sync Made Simple',
+    'hero.subtitle': 'The modern cloud synchronization platform for teams. Real-time collaboration, version control, and seamless integrations.',
+    'hero.cta': 'Get Started',
+    'hero.secondary': 'View Documentation',
+    'hero.image.url': '/hero-image.svg',
+    'hero.image.alt': 'CloudSync product illustration',
     
     // Features
-    'features.0.title': 'Real-time Sync',
-    'features.0.details': 'Changes sync instantly across all devices. No more manual uploads or waiting for background processes.',
-    'features.1.title': 'Team Collaboration',
-    'features.1.details': 'Built-in commenting, presence indicators, and conflict resolution for seamless teamwork.',
-    'features.2.title': 'Enterprise Security',
-    'features.2.details': 'End-to-end encryption, SSO support, and granular access controls to protect your data.',
-    'features.3.title': 'Powerful API',
-    'features.3.details': 'RESTful API and webhooks for seamless integration with your existing workflow.',
+    'features.realtime.title': 'Real-time Sync',
+    'features.realtime.description': 'Changes sync instantly across all devices. No more manual uploads or waiting for background processes.',
+    'features.collab.title': 'Team Collaboration',
+    'features.collab.description': 'Built-in commenting, presence indicators, and conflict resolution for seamless teamwork.',
+    'features.security.title': 'Enterprise Security',
+    'features.security.description': 'End-to-end encryption, SSO support, and granular access controls to protect your data.',
+    'features.api.title': 'Powerful API',
+    'features.api.description': 'RESTful API and webhooks for seamless integration with your existing workflow.',
     
     // Testimonial
     'testimonial.quote': 'CloudSync reduced our file management overhead by 80%. The real-time sync is a game-changer.',
@@ -26,10 +29,10 @@ const { t } = useTextContent({
 })
 
 const features = [
-  { icon: '⚡', key: 0 },
-  { icon: '👥', key: 1 },
-  { icon: '🔒', key: 2 },
-  { icon: '🔌', key: 3 },
+  { icon: '⚡', key: 'realtime' },
+  { icon: '👥', key: 'collab' },
+  { icon: '🔒', key: 'security' },
+  { icon: '🔌', key: 'api' },
 ]
 </script>
 
@@ -40,17 +43,22 @@ const features = [
       <div class="hero-content">
         <div class="hero-text">
           <h1 class="hero-name">
-            <span data-text-key="hero.name" class="clip">{{ t('hero.name') }}</span>
+            <span data-text-key="hero.title" class="clip">{{ t('hero.title') }}</span>
           </h1>
-          <p data-text-key="hero.text" class="hero-tagline">{{ t('hero.text') }}</p>
-          <p data-text-key="hero.tagline" class="hero-description">{{ t('hero.tagline') }}</p>
+          <p data-text-key="hero.subtitle" class="hero-description">{{ t('hero.subtitle') }}</p>
           <div class="hero-actions">
-            <a href="/guide/getting-started" class="action-btn primary">Get Started</a>
-            <a href="/guide/" class="action-btn secondary">View Documentation</a>
+            <a href="/guide/getting-started" data-text-key="hero.cta" class="action-btn primary">{{ t('hero.cta') }}</a>
+            <a href="/guide/" data-text-key="hero.secondary" class="action-btn secondary">{{ t('hero.secondary') }}</a>
           </div>
         </div>
         <div class="hero-image">
-          <img src="/hero-image.svg" alt="CloudSync" />
+          <img
+            :src="t('hero.image.url')"
+            :alt="t('hero.image.alt')"
+            data-dcs-image-key="hero.image.url"
+            :data-dcs-image-url="t('hero.image.url')"
+            :data-dcs-image-alt="t('hero.image.alt')"
+          />
         </div>
       </div>
     </section>
@@ -63,8 +71,8 @@ const features = [
           <h2 :data-text-key="`features.${feature.key}.title`" class="feature-title">
             {{ t(`features.${feature.key}.title`) }}
           </h2>
-          <p :data-text-key="`features.${feature.key}.details`" class="feature-details">
-            {{ t(`features.${feature.key}.details`) }}
+          <p :data-text-key="`features.${feature.key}.description`" class="feature-details">
+            {{ t(`features.${feature.key}.description`) }}
           </p>
         </article>
       </div>

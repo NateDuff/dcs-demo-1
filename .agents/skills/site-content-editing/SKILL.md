@@ -1,6 +1,27 @@
 ---
 name: site-content-editing
 description: Use when editing managed content in a DCS customer/prospect/demo site repo — pages, routes, editable text, images, and SEO that flow through the DCS portal CMS and visual editor. Trigger for page/route changes, `.dcs` metadata sync, text-key edits, managed images, or local search.
+metadata:
+  docKind: skill
+  docClass: guidance
+  title: Site Content Editing
+  status: Active
+  owner: Nathan Duff
+  created: 2026-05-31
+  lastVerified: 2026-07-01
+  stalenessSLA: 90
+  relatedDocs:
+    - .github/skills/site-design-system/SKILL.md
+    - .github/skills/site-forms/SKILL.md
+    - .github/instructions/site-submodules.instructions.md
+  codeRefs:
+    - packages/cms/src/composables/useTextContent.ts
+    - packages/cms/src/components/ManagedImage.vue
+    - portal/src/components/visual-editor/VisualPageEditor.vue
+  updateTriggers:
+    - .dcs metadata schema or editor DOM markers change
+    - getArray or list-array editing contract changes
+    - Managed image or CDN asset pipeline changes
 ---
 <!-- Delivered from the dcs-again monorepo by cli/ai-guidance/sync-site-guidance.ps1. Do not edit here; edit the canonical source in dcs-again/.github and re-run the sync. -->
 
@@ -23,8 +44,14 @@ The portal visual editor and full-page screenshot capture discover content throu
 
 - `data-section` / `data-section-label` on each editable section.
 - `data-text-key="<key>"` on editable text, mirrored in `.dcs/content.yaml`.
-- For managed imagery, prefer a real `<picture>` / `<img data-dcs-image-key>` layer backed by `.dcs/content.yaml`/`.dcs/pages.yaml` over a CSS-only `background-image` URL, so the editor can replace the asset and screenshots can see it.
+- For managed imagery, prefer a real `<picture>` / `<img data-dcs-image-key>` layer backed by `.dcs/content.yaml`/`.dcs/pages.yaml` over a CSS-only `background-image` URL, so the editor can replace the asset and screenshots can see it. An image is editor-replaceable and responsive only when managed (`ManagedImage` / CDN `assets/<uuid>` URLs); a raw `/images/*` path is neither.
 - Editable content flows through `useTextContent` `t()` keys and `ManagedImage`; keep keys, markers, and `.dcs/content.yaml` aligned.
+
+## Editor-Configurable Lists (arrays)
+
+- To make a card list add/remove/edit-able from the visual editor, mirror CareersView: `getArray('<base>')` + dot-numeric `base.N.field` keys (1-based; the index must be the 2nd dot-segment) + an `arrayKeys` entry for the page in `.dcs/pages.yaml`.
+- `getArray` cannot parse 2-segment (`services.service.N`) or hyphenated (`steps.step-N`) bases — those render but never grow from the editor (the KEPT /services bug).
+- Array items are text-only; remove leaves index gaps (no reindex); reorder is unimplemented. Persist href-only `link` fields into `.dcs/content.yaml` or the panel shows blanks.
 
 ## Local Search (VitePress sites)
 

@@ -19,6 +19,8 @@ pages:
     hero.subtitle: The modern cloud synchronization platform for teams. Real-time collaboration, version control, and seamless integrations.
     hero.cta: Get Started
     hero.secondary: View Documentation
+    hero.image.url: /hero-image.svg
+    hero.image.alt: CloudSync product illustration
     features.realtime.title: Real-time Sync
     features.realtime.description: Changes sync instantly across all devices. No more manual uploads or waiting for background processes.
     features.collab.title: Team Collaboration
