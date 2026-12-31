@@ -1,10 +1,8 @@
 name: Demo Site Deployment
 
 on:
-  push:
-    branches:
-      - 'release/**'
-      - 'master'
+  # No push trigger: this repository holds another site than the one that is live
+  # under its address. A run here writes over the live site.
   workflow_dispatch:
     inputs:
       trigger_reason:
